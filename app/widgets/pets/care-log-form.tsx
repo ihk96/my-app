@@ -76,8 +76,10 @@ export default function CareLogForm({
             value={value.time}
             max={format(new Date(), "HH:mm")}
             onChange={(e) => {
-              if(e.target.value > format(new Date(), "HH:mm")) return;
-              update({ time: e.target.value })
+              if (value.date >= format(new Date(), "yyyy-MM-dd")) {
+                if(e.target.value > format(new Date(), "HH:mm")) return;
+              }
+              update({ time: e.target.value });
             }}
             className={dateInputClassName}
           />
