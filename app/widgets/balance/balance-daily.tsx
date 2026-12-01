@@ -6,24 +6,16 @@ import { CardContent } from "~/components/ui/card";
 import { BalanceRow, BalanceRowGroup } from "./balance-row";
 import { cn } from "~/lib/utils";
 
-const TODAY = [
-	{ title: "이마트", description: "식비 · 카드", amount: "-42,900" },
-	{ title: "스타벅스 강남", description: "식비 · 카드", amount: "-5,800" },
-	{ title: "파충류샵 듀비아", description: "반려동물 · 계좌", amount: "-32,320" },
-	{ title: "파충류샵 듀비아", description: "반려동물 · 계좌", amount: "-32,320" },
-	{ title: "파충류샵 듀비아", description: "반려동물 · 계좌", amount: "-32,320" },
-];
-
 const LSIT1 = [
-	{ type: "spend",    memo: "", from_asset: "가족카드", amount: "42,900",  date: "2026-11-03T12:00:00",     to_asset: "",  category: "가족소비/외식", method: "", budget: "가족 생활비"},
-	{ type: "spend",    memo: "", from_asset: "현대카드", amount: "5,800",   date: "2026-11-03T13:00:00",     to_asset: "",  category: "개인소비/카페", method: "", budget: "개인소비"},
-	{ type: "spend",    memo: "", from_asset: "가족계좌", amount: "32,320",  date: "2026-11-03T15:00:00",     to_asset: "",  category: "가족소비/반려동물좀 길어지면 많이 길어지면", method: "체크카드", budget: "가족 생활비지만 길어지면 어떻게 될까나요"},
-	{ type: "income",   memo: "", from_asset: "",        amount: "32,320",  date: "2026-11-03T20:00:00",     to_asset: "가족계좌",  category: "이자", method: "", budget: ""},
-	{ type: "transfer", memo: "", from_asset: "하나은행", amount: "100,000,000,000",  date: "2026-11-03T21:00:00",     to_asset: "카카오뱅크",  category: "이체", method: "", budget: ""},
+	{ type: "spend",    belong: "family", memo: "", from_asset: "가족카드", amount: "42,900",  date: "2026-11-03T12:00:00",     to_asset: "",  category: "가족소비/외식", method: "", budget: "가족 생활비",  offset_budget: ""},
+	{ type: "spend",    belong: "personal", memo: "", from_asset: "현대카드", amount: "5,800",   date: "2026-11-03T13:00:00",     to_asset: "",  category: "개인소비/카페", method: "", budget: "개인소비",  offset_budget: ""},
+	{ type: "spend",    belong: "family", memo: "", from_asset: "가족계좌", amount: "32,320",  date: "2026-11-03T15:00:00",     to_asset: "",  category: "가족소비/반려동물좀 길어지면 많이 길어지면", method: "체크카드", budget: "가족 생활비지만 길어지면 어떻게 될까나요",  offset_budget: ""},
+	{ type: "income",   belong: "family", memo: "", from_asset: "",        amount: "32,320",  date: "2026-11-03T20:00:00",     to_asset: "가족계좌",  category: "이자", method: "", budget: "",  offset_budget: ""},
+	{ type: "transfer", belong: "family", memo: "", from_asset: "하나은행", amount: "100,000,000,000",  date: "2026-11-03T21:00:00",     to_asset: "카카오뱅크",  category: "이체", method: "", budget: "",  offset_budget: ""},
 ];
 
 const LSIT2 = [
-	{ type: "spend",    memo: "정산", from_asset: "가족계좌", amount: "-42,900",  date: "2026-11-05T12:00:00",     to_asset: "",  category: "가족소비/외식", method: "", budget: "가족 생활비"},
+	{ type: "offset",    belong: "family", memo: "상계", from_asset: "하나은행", amount: "42,900",  date: "2026-11-05T12:00:00",     to_asset: "가족계좌",  category: "가족소비/외식", method: "", budget: "가족 생활비",  offset_budget: "개인 소비", offset_category: "개인소비/식사"},
 ];
 
 
@@ -84,7 +76,7 @@ export default function BalanceDaily() {
                           </div>
                         }
                         title={
-                          item.type == "transfer" ? item.from_asset + " > " + item.to_asset : item.memo ? item.memo : item.category
+                          item.type == "transfer" || item.type == "offset" ? item.from_asset + " > " + item.to_asset : item.memo ? item.memo : item.category
                         }
                         description={
                           item.type == "transfer" ? item.from_asset + " > " + item.to_asset :
