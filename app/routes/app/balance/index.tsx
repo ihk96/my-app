@@ -1,42 +1,19 @@
-import { ChevronLeft, ChevronRight, Plus, Settings } from "lucide-react";
+import { Plus, Settings } from "lucide-react";
+import { useState } from "react";
 
 import {
-	Meter,
-	Row,
-	RowGroup,
 	Screen,
 	ScreenHeader,
-	Panel,
-	SectionTitle,
 } from "~/components/app/screen";
-import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
-import { CardContent } from "~/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
-import { cn } from "~/lib/utils";
 import BalanceBudget from "~/widgets/balance/balance-budget";
 import BalanceDaily from "~/widgets/balance/balance-daily";
-
-const WEEKLY = [
-	{ label: "1주", ratio: 44 },
-	{ label: "2주", ratio: 71 },
-	{ label: "3주", ratio: 58 },
-	{ label: "4주", ratio: 92 },
-	{ label: "이번", ratio: 36, current: true },
-];
-
-const FILTERS = ["전체", "식비", "공과금", "반려동물", "생활용품"];
-
-const CATEGORIES = [
-	{ name: "식비", amount: 412_000, percent: 32 },
-	{ name: "공과금", amount: 241_600, percent: 19 },
-	{ name: "반려동물", amount: 138_500, percent: 11 },
-	{ name: "생활용품", amount: 96_200, percent: 7 },
-];
-
-const won = (n: number) => `₩${n.toLocaleString("ko-KR")}`;
+import BalanceSettingSide from "~/widgets/sides/balance-setting-side";
 
 export default function BalanceHome() {
+  const [balanceSettingOpen, setBalanceSettingOpen] = useState(false);
+  
 	return (
 		<Screen className="h-full pb-0">
 			<ScreenHeader
@@ -51,9 +28,15 @@ export default function BalanceHome() {
 				}
 				// subtitle="2026년 9월"
 				action={
-					<Button size="icon-sm" variant="secondary" aria-label="내역 추가">
-						<Settings />
-					</Button>
+          <>
+            <Button size="icon-sm" variant="secondary" aria-label="내역 추가" onClick={() => setBalanceSettingOpen(true)}>
+              <Settings />
+            </Button>
+            <BalanceSettingSide 
+              open={balanceSettingOpen}
+              onChangeOpen={setBalanceSettingOpen}
+            />
+          </>
 				}
 			/>
 

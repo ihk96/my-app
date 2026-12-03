@@ -6,14 +6,13 @@ import { Button } from "~/components/ui/button";
 import { CardContent } from "~/components/ui/card";
 
 
-const won = (n: number) => `₩${n.toLocaleString("ko-KR")}`;
 export default function BalanceBudget() {
 
   const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
   const [selectedMonth, setSelectedMonth] = useState<number>(new Date().getMonth() + 1);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 h-full">
       <div className="flex gap-3 justify-center">
         <Button variant={"ghost"} size={"icon"} onClick={() => {
           if (selectedMonth === 1) {
@@ -48,100 +47,154 @@ export default function BalanceBudget() {
         </Button>
       </div>
 
-      <div className="flex flex-col gap-5">
-
-        <SectionTitle>가족</SectionTitle>
-        <div className="flex flex-col gap-2">
+      <div className="overflow-auto flex-1 min-h-0 pb-20">
+        <div className="flex flex-col gap-5">
           <Panel>
-            <CardContent className="flex flex-col gap-3.5">
+            <CardContent className="flex flex-col gap-4">
 
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between text-sm">
-                  <span className="font-medium">소비</span>
+                  <span className="font-medium">전체</span>
                   <span className="text-xs text-muted-foreground tabular-nums">
-                    {won(412_000)} · {32}%
+                    {Intl.NumberFormat().format(412_000)} / {Intl.NumberFormat().format(1_000_000)}
                   </span>
                 </div>
-                <div>
-                  <Meter value={32} />
+                <div className="flex gap-2 items-center">
+                  <Meter className="h-2" value={32} />
+                  <span className="text-xs text-muted-foreground">{32}%</span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between text-sm">
-                  <span className="font-medium">고정지출</span>
+                  <span className="font-medium">가족</span>
                   <span className="text-xs text-muted-foreground tabular-nums">
-                    {won(412_000)} · {32}%
+                    {Intl.NumberFormat().format(412_000)} / {Intl.NumberFormat().format(1_000_000)}
                   </span>
                 </div>
-                <div>
-                  <Meter value={32} />
+                <div className="flex gap-2 items-center">
+                  <Meter className="h-2" value={32} />
+                  <span className="text-xs text-muted-foreground">{32}%</span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-baseline justify-between text-sm">
-                  <span className="font-medium">기타</span>
+                  <span className="font-medium">개인</span>
                   <span className="text-xs text-muted-foreground tabular-nums">
-                    {won(412_000)} · {32}%
+                    {Intl.NumberFormat().format(412_000)} / {Intl.NumberFormat().format(1_000_000)}
                   </span>
                 </div>
-                <div>
-                  <Meter value={32} />
+                <div className="flex gap-2 items-center">
+                  <Meter className="h-2" value={32} />
+                  <span className="text-xs text-muted-foreground">{32}%</span>
                 </div>
               </div>
 
             </CardContent>
 
           </Panel>
+
+          <div className="flex flex-col gap-2">
+            <SectionTitle>가족</SectionTitle>
+            <Panel>
+              <CardContent className="flex flex-col gap-4">
+
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-baseline justify-between text-sm">
+                    <span className="font-medium">소비</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {Intl.NumberFormat().format(412_000)} / {Intl.NumberFormat().format(1_000_000)}
+                    </span>
+                  </div>
+                  <div className="flex gap-2 items-center">
+                    <Meter className="h-2" value={32} />
+                    <span className="text-xs text-muted-foreground">{32}%</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-baseline justify-between text-sm">
+                    <span className="font-medium">고정지출</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {Intl.NumberFormat().format(412_000)} / {Intl.NumberFormat().format(1_000_000)}
+                    </span>
+                  </div>
+                  <div className="flex gap-2 items-center">
+                    <Meter className="h-2" value={32} />
+                    <span className="text-xs text-muted-foreground">{32}%</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-baseline justify-between text-sm">
+                    <span className="font-medium">기타</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {Intl.NumberFormat().format(412_000)} / {Intl.NumberFormat().format(1_000_000)}
+                    </span>
+                  </div>
+                  <div className="flex gap-2 items-center">
+                    <Meter className="h-2" value={32} />
+                    <span className="text-xs text-muted-foreground">{32}%</span>
+                  </div>
+                </div>
+
+              </CardContent>
+
+            </Panel>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <SectionTitle>개인</SectionTitle>
+            <Panel>
+              <CardContent className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-baseline justify-between text-sm">
+                    <span className="font-medium">소비</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {Intl.NumberFormat().format(412_000)} / {Intl.NumberFormat().format(1_000_000)}
+                    </span>
+                  </div>
+                  <div className="flex gap-2 items-center">
+                    <Meter className="h-2" value={32} />
+                    <span className="text-xs text-muted-foreground">{32}%</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-baseline justify-between text-sm">
+                    <span className="font-medium">고정지출</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {Intl.NumberFormat().format(412_000)} / {Intl.NumberFormat().format(1_000_000)}
+                    </span>
+                  </div>
+                  <div className="flex gap-2 items-center">
+                    <Meter className="h-2" value={32} />
+                    <span className="text-xs text-muted-foreground">{32}%</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-baseline justify-between text-sm">
+                    <span className="font-medium">기타</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {Intl.NumberFormat().format(412_000)} / {Intl.NumberFormat().format(1_000_000)}
+                    </span>
+                  </div>
+                  <div className="flex gap-2 items-center">
+                    <Meter className="h-2" value={32} />
+                    <span className="text-xs text-muted-foreground">{32}%</span>
+                  </div>
+                </div>
+
+
+              </CardContent>
+
+            </Panel>
+          </div>
+          
         </div>
 
-        <div className="flex flex-col gap-2">
-          <SectionTitle>개인</SectionTitle>
-          <Panel>
-            <CardContent className="flex flex-col gap-3.5">
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between text-sm">
-                  <span className="font-medium">소비</span>
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {won(412_000)} · {32}%
-                  </span>
-                </div>
-                <div>
-                  <Meter value={32} />
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between text-sm">
-                  <span className="font-medium">고정지출</span>
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {won(412_000)} · {32}%
-                  </span>
-                </div>
-                <div>
-                  <Meter value={32} />
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-baseline justify-between text-sm">
-                  <span className="font-medium">기타</span>
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {won(412_000)} · {32}%
-                  </span>
-                </div>
-                <div>
-                  <Meter value={32} />
-                </div>
-              </div>
-
-
-            </CardContent>
-
-          </Panel>
-        </div>
-        
       </div>
     </div>
   )
