@@ -41,6 +41,7 @@ export default function Profile() {
             <Button variant={"outline"} size={"sm"}>변경</Button>
           }
           title="가족 변경"
+          prevName="프로필"
         >
           <div>
             {familes.map(f=>(
@@ -69,6 +70,7 @@ export default function Profile() {
         trigger={
           <Button variant={"outline"} size={"sm"}>가족 관리</Button>
         }
+        prevName="프로필"
         title="가족 관리"
       >
         <FamilyInfo familyId={family!.id} />
@@ -79,6 +81,7 @@ export default function Profile() {
           trigger={
             <Button variant={"outline"} size={"sm"}>관리자 페이지</Button>
           }
+          prevName="프로필"
           title="관리자 페이지"
         >
           <AdminInvitations />

@@ -199,7 +199,8 @@ export default function PetsHome({loaderData}:Route.ComponentProps) {
           <PetDetailCard pet={selectedPet} 
                          onClick={()=>{setOpen(true)}}
           />
-          <PetDetailSidePage pet_id={selectedPet?.id} 
+          <PetDetailSidePage pet_id={selectedPet?.id}
+                              prevName="반려동물"
                               open={open}
                               onChangeOpen={open => {
                                 setOpen(open);

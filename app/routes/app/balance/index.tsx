@@ -33,6 +33,7 @@ export default function BalanceHome() {
               <Settings />
             </Button>
             <BalanceSettingSide 
+              prevName={"가계부"}
               open={balanceSettingOpen}
               onChangeOpen={setBalanceSettingOpen}
             />

@@ -19,6 +19,7 @@ export function DrawerPage({
   ...props
 }: {
   trigger?: React.ReactNode;
+  prevName: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
   open?: boolean;
@@ -67,8 +68,7 @@ export function DrawerPage({
           {...props}>
           <div className="min-h-0 overflow-auto">
             <DrawerHeader className="z-10 pb-2 flex justify-between flex-row items-start fixed top-0 w-full backdrop-blur-sm pt-[calc(env(safe-area-inset-top)+2rem)]">
-              <div>
-                <DrawerTitle>
+              <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <Button variant={"secondary"} 
                             className={"size-6"} 
@@ -77,12 +77,16 @@ export function DrawerPage({
                     >
                       <ChevronLeft className="size-4" />
                     </Button>
-                    {props.title}
+                    <span className="text-muted-foreground">{props.prevName}</span>
                   </div>
-                </DrawerTitle>
                 {/* <DrawerDescription>{props.description}</DrawerDescription> */}
               </div>
-              {action && <div>{action}</div>}
+              <div className="flex-1 text-center">
+                <DrawerTitle>
+                  {props.title}
+                </DrawerTitle>
+              </div>
+              <div className="flex-1 flex justify-end">{action}</div>
             </DrawerHeader>
             <div className="pb-8 pt-[calc(env(safe-area-inset-top)+4.5rem)] px-4">
               {children}

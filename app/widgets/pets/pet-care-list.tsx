@@ -1,5 +1,5 @@
 import { Pencil } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Panel, Row, RowGroup } from "~/components/app/screen";
 import { Button } from "~/components/ui/button";
 import { CardContent } from "~/components/ui/card";
@@ -16,6 +16,7 @@ import CareItemForm from "./care-item-form";
 import { DrawerClose } from "~/components/ui/drawer";
 import { useRevalidator } from "react-router";
 import PetCareItemDetailSidePage from "../sides/pet-care-item-detail-side";
+import { Item } from "~/components/ui/item";
 
 type PetCareItem = {
   emoji: string;
@@ -111,11 +112,13 @@ function CareItemDetailDrawer({
   name,
   open,
   setOpen,
+  prevName
 }: {
   pet_care_id: string,
   name?: string,
   open?: boolean,
   setOpen?: (open: boolean) => void
+  prevName?: React.ReactNode
 }) {
   const [item, setItem] = useState<z.infer<typeof PetCareItemResponseData> | undefined>(undefined);
   const revalidator = useRevalidator();
@@ -140,6 +143,7 @@ function CareItemDetailDrawer({
     <DrawerPage
       open={open}
       onOpenChange={setOpen}
+      prevName={prevName}
       title={name}
       action={(
         <DrawerPage
@@ -148,6 +152,7 @@ function CareItemDetailDrawer({
               <Pencil />
             </Button>
           }
+          prevName={name}
           title="돌봄 항목 수정"
           description={`${name} 항목을 수정합니다.`}
           onOpenChange={open => {

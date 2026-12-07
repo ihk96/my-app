@@ -19,11 +19,13 @@ import type { AxiosError } from "axios";
 export default function PetDetailSidePage({
   pet_id,
   open,
-  onChangeOpen
+  onChangeOpen,
+  prevName,
 }: {
   pet_id: string
   open?: boolean
   onChangeOpen?: (open: boolean) => void
+  prevName?: React.ReactNode
 }){
   const [pet, setPet] = useState<z.infer<typeof PetResponseData> | undefined>(undefined);
   const [careItemList, setCareItemList] = useState<z.infer<typeof PetCareItemResponseData>[]>([]);
@@ -72,6 +74,7 @@ export default function PetDetailSidePage({
         if(onChangeOpen) onChangeOpen(open);
       }}
       title={pet?.name}
+      prevName={prevName}
       action={(
         <>
           <Button variant="secondary" size="icon-sm" onClick={() => setUpdateOpen(true)}>
@@ -101,6 +104,7 @@ export default function PetDetailSidePage({
               <DrawerPage
                 trigger={<Button size={"xs"} variant={"ghost"}>추가</Button>}
                 title="돌봄 항목 추가"
+                prevName={pet?.name}
                 description="새로운 돌봄 항목을 추가합니다."
                 onOpenChange={open=>{
                   if(!open){

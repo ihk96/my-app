@@ -64,6 +64,7 @@ export default function AppHome() {
               <AvatarFallback className="text-[11px]">{user?.name.charAt(0)}</AvatarFallback>
             </Avatar>}
             title="프로필"
+            prevName="홈"
           >
             <Profile />
           </DrawerPage>
