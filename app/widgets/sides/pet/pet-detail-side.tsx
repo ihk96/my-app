@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Panel, SectionTitle } from "~/components/app/screen";
 import { CardContent } from "~/components/ui/card";
 import pets, { CreatePetCareItemRequestData, PetCareItemResponseData, PetResponseData } from "~/lib/api/pets";
-import { PetDetailCard } from "../pets/pet-detail-card";
-import { PetCareItemList } from "../pets/pet-care-list";
+import { PetDetailCard } from "../../pets/pet-detail-card";
+import { PetCareItemList } from "../../pets/pet-care-list";
 import { DrawerPage } from "~/components/ui/drawer-page";
 import { Button } from "~/components/ui/button";
-import CareItemForm, { type CareItemFormValue } from "../pets/care-item-form";
+import CareItemForm, { type CareItemFormValue } from "../../pets/care-item-form";
 import type { z } from "zod/v4";
 import { DrawerClose } from "~/components/ui/drawer";
 import { toast } from "~/components/ui/toast";
@@ -15,6 +15,8 @@ import { weekdayNumberToString } from "~/lib/date-utils";
 import PetUpdateSidePage from "./pet-update-side";
 import { Pencil } from "lucide-react";
 import type { AxiosError } from "axios";
+import PetCareItemDetailSidePage from "./pet-care-item-detail-side";
+import PetCareItemCreateSidePage from "./pet-care-item-create-side";
 
 export default function PetDetailSidePage({
   pet_id,
@@ -30,6 +32,9 @@ export default function PetDetailSidePage({
   const [pet, setPet] = useState<z.infer<typeof PetResponseData> | undefined>(undefined);
   const [careItemList, setCareItemList] = useState<z.infer<typeof PetCareItemResponseData>[]>([]);
   const [updateOpen, setUpdateOpen] = useState(false);
+  const [careItemDetailOpen, setCareItemDetailOpen] = useState<boolean>(false);
+  const [careItemId, setCareItemId] = useState<string>("");
+  const [createCareItemOpen, setCreateCareItemOpen] = useState<boolean>(false);
   let revalidator = useRevalidator();
   
   function fetchCareItemList() {
@@ -101,20 +106,21 @@ export default function PetDetailSidePage({
         <div className="flex flex-col gap-1">
           <SectionTitle
             aside={
-              <DrawerPage
-                trigger={<Button size={"xs"} variant={"ghost"}>추가</Button>}
-                title="돌봄 항목 추가"
-                prevName={pet?.name}
-                description="새로운 돌봄 항목을 추가합니다."
-                onOpenChange={open=>{
-                  if(!open){
-                    revalidator.revalidate();
-                    fetchCareItemList();
-                  }
-                }}
-              >
-                <NewPetDrawer pet_id={pet_id} />
-              </DrawerPage>
+              <>
+                <Button size={"xs"} variant={"ghost"} onClick={() => setCreateCareItemOpen(true)}>추가</Button>
+                <PetCareItemCreateSidePage 
+                  pet_id={pet_id}
+                  open={createCareItemOpen}
+                  onOpenChange={open=>{
+                    setCreateCareItemOpen(open);
+                    if(!open) {
+                      revalidator.revalidate();
+                      fetchCareItemList();
+                    }
+                  }}
+                  prevName={pet?.name}
+                />
+              </>
             }
           >
             돌봄 항목
@@ -129,9 +135,25 @@ export default function PetDetailSidePage({
               interval: item.cycle?.interval,
               interval_type: item.cycle?.interval_type,
             }))}
+            onRowClick={(i)=>{
+              setCareItemDetailOpen(true);
+              setCareItemId(i.id);
+            }}
           />
-        </div>
+          <PetCareItemDetailSidePage
+            pet_care_id={careItemId}
+            open={careItemDetailOpen}
+            prevName={pet?.name ?? ""}
+            onOpenChange={open => {
+              setCareItemDetailOpen(open);
+              if(!open){
+                revalidator.revalidate();
+                fetchCareItemList();
+              }
+            }}
+          />
 
+        </div>
 
       </div>
     </DrawerPage>

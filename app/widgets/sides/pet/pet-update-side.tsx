@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import PetsItemForm, { type PetsItemFormValue } from "../pets/pets-item-form";
+import { useEffect, useState, type ReactNode } from "react";
+import PetsItemForm, { type PetsItemFormValue } from "../../pets/pets-item-form";
 import pets, { PetResponseData, UpdatePetRequestData } from "~/lib/api/pets";
 import type { z } from "zod/v4";
 import { Panel } from "~/components/app/screen";
@@ -17,11 +17,13 @@ export default function PetUpdateSidePage(
     onSave,
     open,
     onChangeOpen,
+    prevName,
   } : { 
     pet_id: string
     onSave?: () => void
     open?: boolean
     onChangeOpen?: (open: boolean) => void
+    prevName: ReactNode
   }
 ) {
 
@@ -106,6 +108,7 @@ export default function PetUpdateSidePage(
 
   return (
     <DrawerPage
+      prevName={prevName}
       title="반려동물 수정"
       open={open}
       onOpenChange={onChangeOpen}

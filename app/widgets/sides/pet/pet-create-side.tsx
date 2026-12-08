@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
-import PetsItemForm, { type PetsItemFormValue } from "../pets/pets-item-form";
-import pets, { CreatePetRequestData, PetResponseData, UpdatePetRequestData } from "~/lib/api/pets";
+import { useState, type ReactNode } from "react";
+import PetsItemForm, { type PetsItemFormValue } from "../../pets/pets-item-form";
+import pets, { CreatePetRequestData, UpdatePetRequestData } from "~/lib/api/pets";
 import type { z } from "zod/v4";
 import { format } from "date-fns";
 import { Panel } from "~/components/app/screen";
 import { CardContent } from "~/components/ui/card";
 import { Button } from "~/components/ui/button";
-import { dataUrlToFile, fileToDataUrl } from "~/lib/file-utils";
+import { fileToDataUrl } from "~/lib/file-utils";
 import { toast } from "~/components/ui/toast";
 import { DrawerPage } from "~/components/ui/drawer-page";
 
@@ -16,11 +16,13 @@ export default function PetCreateSidePage(
     onSave,
     open,
     onChangeOpen,
+    prevName,
   } : { 
     familyId: string
     onSave?: () => void
     open?: boolean
     onChangeOpen?: (open: boolean) => void
+    prevName?: ReactNode
   }
 ) {
   const [value, setValue] = useState<PetsItemFormValue | undefined>(undefined);
@@ -63,6 +65,7 @@ export default function PetCreateSidePage(
 
   return (
     <DrawerPage
+      prevName={prevName}
       title="반려동물 등록"
       open={open}
       onOpenChange={onChangeOpen}
