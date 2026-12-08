@@ -1,4 +1,3 @@
-import { Panel } from "react-resizable-panels";
 import { Button } from "~/components/ui/button";
 import { CardContent } from "~/components/ui/card";
 import { DrawerPage } from "~/components/ui/drawer-page";
@@ -9,6 +8,7 @@ import pets, { CreatePetCareItemRequestData } from "~/lib/api/pets";
 import type { z } from "zod/v4";
 import { weekdayNumberToString } from "~/lib/date-utils";
 import { toast } from "~/components/ui/toast";
+import { Panel } from "~/components/app/screen";
 
 export default function PetCareItemCreateSidePage({
   pet_id,
@@ -62,16 +62,15 @@ export default function PetCareItemCreateSidePage({
       open={open}
       prevName={prevName}
       onOpenChange={onOpenChange}
-      trigger={<Button size={"xs"} variant={"ghost"}>추가</Button>}
       title="돌봄 항목 추가"
       description="새로운 돌봄 항목을 추가합니다."
     >
       <Panel>
-				<CardContent className="flex flex-col gap-3">
+        <CardContent className="flex flex-col gap-3">
           <CareItemForm onChange={setValues} />
           <DrawerClose className="hidden" />
           <Button disabled={!isValid} onClick={addNewPetCareItem}>추가</Button>
-				</CardContent>
+        </CardContent>
       </Panel>
     </DrawerPage>
   );

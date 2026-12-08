@@ -4,6 +4,10 @@ import { Button } from "~/components/ui/button";
 import { DrawerPage } from "~/components/ui/drawer-page";
 import { CreditCardCheck, Database, DatabaseMinus, DatabasePlus } from "lucide-react";
 import { Separator } from "~/components/ui/separator";
+import { useState } from "react";
+import BalanceIncomeSettingSide from "./balance-income-setting-side";
+
+type Menu = "income" | "expense" | "asset" | "budget"
 
 export default function BalanceSettingSide(
   { 
@@ -18,6 +22,7 @@ export default function BalanceSettingSide(
     prevName?: React.ReactNode
   }
 ) {
+  const [menu, setMenu] = useState<Menu | undefined>();
 
   return (
     <DrawerPage
@@ -34,10 +39,15 @@ export default function BalanceSettingSide(
             <CardContent className="flex flex-col gap-2">
               {/* 가계부 설정 내용 */}
                 
-              <Button variant="ghost" className="justify-start items-center gap-2">
+              <Button variant="ghost" className="justify-start items-center gap-2" onClick={()=>{setMenu("income")}}>
                 <DatabasePlus className="size-4" />
                 수입분류
               </Button>
+              <BalanceIncomeSettingSide
+                prevName={"가계부 설정"}
+                open={menu === "income"}
+                onChangeOpen={(open) => setMenu(open ? "income" : undefined)}
+              />
               <Separator  />
               <Button variant="ghost" className="justify-start items-center gap-2">
                 <DatabaseMinus className="size-4" />

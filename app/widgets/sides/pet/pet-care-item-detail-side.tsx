@@ -51,6 +51,8 @@ export default function PetCareItemDetailSidePage({
   const [logs, setLogs] = useState<z.infer<typeof PetCareLogResponseData>[]>([]);
   const [summary, setSummary] = useState<z.infer<typeof PetCareItemSummaryResponseData> | undefined>(undefined);
 
+  const [updateOpen, setUpdateOpen] = useState(false);
+
   const [logOpen, setLogOpen] = useState(false);
   const [selectedLog, setSelectedLog] = useState<z.infer<typeof PetCareLogResponseData> | undefined>(undefined);
   const [selectedDay, setSelectedDay] = useState<Date | undefined>(undefined);
@@ -111,15 +113,19 @@ export default function PetCareItemDetailSidePage({
       title={petCareItem?.name ?? ""}
       action={
           <>
-            <Button variant="secondary" size="icon-sm">
+            <Button variant="secondary" size="icon-sm" onClick={() => setUpdateOpen(true)}>
               <Pencil />
             </Button>
             <PetCareItemUpdateSide pet_care_id={pet_care_id} 
+                                    open={updateOpen}
                                     prevName={petCareItem?.name ?? ""} 
-                                    onOpenChange={()=>{
-                                      fetchCareItem();
-                                      fetchCareLogs();
-                                      fatchSummary();
+                                    onOpenChange={(open)=>{
+                                      setUpdateOpen(open);
+                                      if(!open) {
+                                        fetchCareItem();
+                                        fetchCareLogs();
+                                        fatchSummary();
+                                      }
                                     }}
             />
           </>

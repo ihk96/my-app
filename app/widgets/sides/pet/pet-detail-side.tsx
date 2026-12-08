@@ -87,6 +87,7 @@ export default function PetDetailSidePage({
           </Button>
           <PetUpdateSidePage pet_id={pet_id} 
                               open={updateOpen}
+                              prevName={pet?.name}
                               onChangeOpen={setUpdateOpen}
                               onSave={() => {
                                 revalidator.revalidate();
