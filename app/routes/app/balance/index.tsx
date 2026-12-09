@@ -9,7 +9,7 @@ import { Button } from "~/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import BalanceBudget from "~/widgets/balance/balance-budget";
 import BalanceDaily from "~/widgets/balance/balance-daily";
-import BalanceSettingSide from "~/widgets/sides/balance/balance-setting-side";
+import BalanceSettingSide from "~/widgets/sides/balance/setting/balance-setting-side";
 
 export default function BalanceHome() {
   const [balanceSettingOpen, setBalanceSettingOpen] = useState(false);

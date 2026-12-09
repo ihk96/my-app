@@ -5,7 +5,9 @@ import { DrawerPage } from "~/components/ui/drawer-page";
 import { CreditCardCheck, Database, DatabaseMinus, DatabasePlus } from "lucide-react";
 import { Separator } from "~/components/ui/separator";
 import { useState } from "react";
+import BalanceExpenseSettingSide from "./balance-expense-setting-side";
 import BalanceIncomeSettingSide from "./balance-income-setting-side";
+import BalanceAssetSettingSide from "./balance-asset-setting-side";
 
 type Menu = "income" | "expense" | "asset" | "budget"
 
@@ -48,16 +50,29 @@ export default function BalanceSettingSide(
                 open={menu === "income"}
                 onChangeOpen={(open) => setMenu(open ? "income" : undefined)}
               />
+
               <Separator  />
-              <Button variant="ghost" className="justify-start items-center gap-2">
+              <Button variant="ghost" className="justify-start items-center gap-2" onClick={()=>{setMenu("expense")}}>
                 <DatabaseMinus className="size-4" />
                 지출분류
               </Button>
+              <BalanceExpenseSettingSide
+                prevName={"가계부 설정"}
+                open={menu === "expense"}
+                onChangeOpen={(open) => setMenu(open ? "expense" : undefined)}
+              />
+
               <Separator  />
-              <Button variant="ghost" className="justify-start items-center gap-2">
+              <Button variant="ghost" className="justify-start items-center gap-2" onClick={()=>{setMenu("asset")}}>
                 <Database className="size-4" />
                 자산설정
               </Button>
+              <BalanceAssetSettingSide
+                prevName={"가계부 설정"}
+                open={menu === "asset"}
+                onChangeOpen={(open) => setMenu(open ? "asset" : undefined)}
+              />
+
               <Separator  />
               <Button variant="ghost" className="justify-start items-center gap-2">
                 <CreditCardCheck className="size-4" />
