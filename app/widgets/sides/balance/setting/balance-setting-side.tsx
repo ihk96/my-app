@@ -8,6 +8,7 @@ import { useState } from "react";
 import BalanceExpenseSettingSide from "./balance-expense-setting-side";
 import BalanceIncomeSettingSide from "./balance-income-setting-side";
 import BalanceAssetSettingSide from "./balance-asset-setting-side";
+import BalanceBudgetSettingSide from "./balance-budget-setting-side";
 
 type Menu = "income" | "expense" | "asset" | "budget"
 
@@ -74,10 +75,15 @@ export default function BalanceSettingSide(
               />
 
               <Separator  />
-              <Button variant="ghost" className="justify-start items-center gap-2">
+              <Button variant="ghost" className="justify-start items-center gap-2" onClick={()=>{setMenu("budget")}}>
                 <CreditCardCheck className="size-4" />
                 예산설정
               </Button>
+              <BalanceBudgetSettingSide
+                prevName={"가계부 설정"}
+                open={menu === "budget"}
+                onChangeOpen={(open) => setMenu(open ? "budget" : undefined)}
+              />
             </CardContent>
           </Panel>
         </div>

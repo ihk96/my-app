@@ -39,9 +39,6 @@ export default function BalanceCategoryItemEditSide({
               <FieldLabel htmlFor="income-name">분류명</FieldLabel>
               <Input defaultValue={"급여"} id="income-name" />
             </Field>
-            <div className="flex justify-end">
-              <Button>저장</Button>
-            </div>
           </CardContent>
         </Panel>
 
@@ -85,6 +82,10 @@ export default function BalanceCategoryItemEditSide({
             />
           </div>
         )}
+
+        <div className="w-full">
+          <Button className="w-full">저장</Button>
+        </div>
 
       </div>
     </DrawerPage>

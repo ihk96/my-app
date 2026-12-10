@@ -32,12 +32,12 @@ export default function BalanceAssetGroupEditSide({
               <FieldLabel htmlFor="income-name">그룹명</FieldLabel>
               <Input defaultValue={"현금"} id="income-name" />
             </Field>
-            <div className="flex justify-end">
-              <Button>저장</Button>
-            </div>
           </CardContent>
         </Panel>
 
+        <div className="w-full">
+          <Button className="w-full">저장</Button>
+        </div>
       </div>
     </DrawerPage>
   )

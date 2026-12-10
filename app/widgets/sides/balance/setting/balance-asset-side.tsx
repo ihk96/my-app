@@ -9,6 +9,8 @@ import BalanceAssetGroupItem from "~/widgets/balance/balance-asset-group-item";
 import BalanceAssetGroupEditSide from "./balance-asset-group-edit-side";
 import { useSortable } from "@dnd-kit/react/sortable";
 import { CollisionPriority } from "@dnd-kit/abstract";
+import BalanceAssetItem from "~/widgets/balance/balance-asset-item";
+import BalanceAssetEditSide from "./balance-asset-edit-side";
 
 export default function BalanceAssetSide({
   prevName,
@@ -25,7 +27,7 @@ export default function BalanceAssetSide({
   return (
     <DrawerPage
       prevName={prevName}
-      title="자산그룹"
+      title="자산관리"
       open={open}
       onOpenChange={onChangeOpen}
       action={<Button variant="secondary" size="icon-sm" onClick={()=>{setEditOpen(true)}}><Plus /></Button>}
@@ -48,24 +50,30 @@ export default function BalanceAssetSide({
         <div className="flex flex-col gap-4">
           <span>자산 그룹1</span>
           <Droppable id={"1-1"}>
-            <SortableCardItem id={1} index={0} ><BalanceAssetGroupItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
-            <SortableCardItem id={2} index={1} ><BalanceAssetGroupItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
-            <SortableCardItem id={3} index={2} ><BalanceAssetGroupItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
-            <SortableCardItem id={4} index={3} ><BalanceAssetGroupItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={1} index={0} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={2} index={1} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={3} index={2} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={4} index={3} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
           </Droppable>
           
           <span>자산 그룹2</span>
           <Droppable id={"2-1"}>
-            <SortableCardItem id={5} index={4} ><BalanceAssetGroupItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
-            <SortableCardItem id={6} index={5} ><BalanceAssetGroupItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
-            <SortableCardItem id={7} index={6} ><BalanceAssetGroupItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
-            <SortableCardItem id={8} index={7} ><BalanceAssetGroupItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={5} index={4} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={6} index={5} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={7} index={6} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={8} index={7} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={9} index={8} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={10} index={9} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={11} index={10} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={12} index={11} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={13} index={12} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
+            <SortableCardItem id={14} index={13} ><BalanceAssetItem onEditClick={()=>{setEditOpen(true)}}/></SortableCardItem>
           </Droppable>
         </div>
       </DragDropProvider>
 
-      <BalanceAssetGroupEditSide
-        prevName={"자산그룹"}
+      <BalanceAssetEditSide
+        prevName={"자산관리"}
         open={editOpen}
         onOpenChange={setEditOpen}
       />
