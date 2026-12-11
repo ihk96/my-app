@@ -13,10 +13,12 @@ export default function BalanceAssetEditSide({
   open,
   onOpenChange,
   prevName,
+  hasSubItems = true,
 }:{
   open: boolean;
   onOpenChange: (open: boolean) => void;
   prevName: React.ReactNode;
+  hasSubItems?: boolean;
 }){
   const [editOpen, setEditOpen] = useState(false);
 
@@ -54,51 +56,59 @@ export default function BalanceAssetEditSide({
               <FieldLabel htmlFor="income-name">금액</FieldLabel>
               <Input defaultValue={"현금"} id="income-name" />
             </Field>
-            <Field orientation={"horizontal"}>
-              <FieldLabel htmlFor="airplane-mode">명목자산 설정</FieldLabel>
-              <Switch id="airplane-mode" />
-            </Field>
+            {hasSubItems && (
+              <Field orientation={"horizontal"}>
+                <FieldLabel htmlFor="airplane-mode">명목자산 설정</FieldLabel>
+                <Switch id="airplane-mode" />
+              </Field>
+            )}
           </CardContent>
         </Panel>
 
-        <div className="flex flex-col gap-2">
-          <SectionTitle>명목자산</SectionTitle>
-          <Panel>
-            <CardContent className="flex flex-col gap-4">
-              <Field orientation={"horizontal"}>
-                <FieldLabel htmlFor="consistency">원본자산 유지</FieldLabel>
-                <Switch id="consistency" />
-              </Field>
-              <div className="flex flex-col gap-4">
-                
-                <div className="flex justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Button size={"icon-xs"} className={"bg-destructive rounded-full size-5"}><Minus strokeWidth={4}/></Button>
-                    자산1
-                  </div>
-                  <div className="flex gap-3 items-center">
-                    <div>
-                      <Button size={"icon-xs"} variant={"secondary"} ><Pencil /></Button>
+        {
+          hasSubItems && (
+            <div className="flex flex-col gap-2">
+              <SectionTitle aside={<Button size={"icon-xs"} variant={"secondary"}><Pencil /></Button>}>
+                명목자산
+              </SectionTitle>
+              <Panel>
+                <CardContent className="flex flex-col gap-4">
+                  <Field orientation={"horizontal"}>
+                    <FieldLabel htmlFor="consistency">원본자산 유지</FieldLabel>
+                    <Switch id="consistency" />
+                  </Field>
+                  <div className="flex flex-col gap-4">
+                    
+                    <div className="flex justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Button size={"icon-xs"} className={"bg-destructive rounded-full size-5"}><Minus strokeWidth={4}/></Button>
+                        자산1
+                      </div>
+                      <div className="flex gap-3 items-center">
+                        <div>
+                          <Button size={"icon-xs"} variant={"secondary"} ><Pencil /></Button>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
 
-                <div className="flex justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Button size={"icon-xs"} className={"bg-destructive rounded-full size-5"}><Minus strokeWidth={4}/></Button>
-                    자산2
-                  </div>
-                  <div className="flex gap-3 items-center">
-                    <div>
-                      <Button size={"icon-xs"} variant={"secondary"} ><Pencil /></Button>
+                    <div className="flex justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Button size={"icon-xs"} className={"bg-destructive rounded-full size-5"}><Minus strokeWidth={4}/></Button>
+                        자산2
+                      </div>
+                      <div className="flex gap-3 items-center">
+                        <div>
+                          <Button size={"icon-xs"} variant={"secondary"} ><Pencil /></Button>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
 
-              </div>
-            </CardContent>
-          </Panel>
-        </div>
+                  </div>
+                </CardContent>
+              </Panel>
+            </div>
+          )
+        }
 
         <div className="w-full">
           <Button className="w-full">저장</Button>

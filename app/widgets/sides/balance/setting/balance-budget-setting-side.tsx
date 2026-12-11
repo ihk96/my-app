@@ -1,13 +1,10 @@
-import { Panel } from "~/components/app/screen";
 import { Card, CardContent } from "~/components/ui/card";
 import { Button } from "~/components/ui/button";
 import { DrawerPage } from "~/components/ui/drawer-page";
-import { ChartBarBig,  ChevronLeft,  ChevronRight,  Database, Pencil, Plus, Trash } from "lucide-react";
-import { Separator } from "~/components/ui/separator";
+import { ChevronLeft,  ChevronRight, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
-import BalanceAssetGroupSide from "./balance-asset-group-side";
-import BalanceAssetSide from "./balance-asset-side";
 import MonthPicker from "~/components/app/month-picker";
+import BalanceBudgetEditSide from "./balance-budget-edit-side";
 
 type Menu = "group" | "asset" | "deleted";
 
@@ -22,7 +19,7 @@ export default function BalanceBudgetSettingSide(
     prevName?: React.ReactNode
   }
 ) {
-  const [menu, setMenu] = useState<Menu | undefined>();
+  const [editOpen, setEditOpen] = useState<boolean>(false);
 
   const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
   const [selectedMonth, setSelectedMonth] = useState<number>(new Date().getMonth() + 1);
@@ -34,7 +31,9 @@ export default function BalanceBudgetSettingSide(
       open={open}
       onOpenChange={onChangeOpen}
       action={
-        <Button variant={"secondary"} size={"icon-sm"}><Plus/></Button>
+        <Button variant={"secondary"} size={"icon-sm"} onClick={() => setEditOpen(true)}>
+          <Plus/>
+        </Button>
       }
     >
       <div className="flex flex-col gap-4">
@@ -81,7 +80,9 @@ export default function BalanceBudgetSettingSide(
                   <span>가족소비</span>
                 </div>
                 <div className="flex gap-3 items-center">
-                  <Button variant={"secondary"} size={"icon-xs"}><Pencil /></Button>
+                  <Button variant={"secondary"} size={"icon-xs"} onClick={() => setEditOpen(true)}>
+                    <Pencil />
+                  </Button>
                   <span>1,000,000</span>
                 </div>
               </div>
@@ -94,7 +95,9 @@ export default function BalanceBudgetSettingSide(
                   <span>개인소비</span>
                 </div>
                 <div className="flex gap-3 items-center">
-                  <Button variant={"secondary"} size={"icon-xs"}><Pencil /></Button>
+                  <Button variant={"secondary"} size={"icon-xs"} onClick={() => setEditOpen(true)}>
+                    <Pencil />
+                  </Button>
                   <span>1,000,000</span>
                 </div>
               </div>
@@ -107,7 +110,9 @@ export default function BalanceBudgetSettingSide(
                   <span>가족 고정지출</span>
                 </div>
                 <div className="flex gap-3 items-center">
-                  <Button variant={"secondary"} size={"icon-xs"}><Pencil /></Button>
+                  <Button variant={"secondary"} size={"icon-xs"} onClick={() => setEditOpen(true)}>
+                    <Pencil />
+                  </Button>
                   <span>1,000,000</span>
                 </div>
               </div>
@@ -120,14 +125,21 @@ export default function BalanceBudgetSettingSide(
                   <span>개인 고정지출</span>
                 </div>
                 <div className="flex gap-3 items-center">
-                  <Button variant={"secondary"} size={"icon-xs"}><Pencil /></Button>
+                  <Button variant={"secondary"} size={"icon-xs"} onClick={() => setEditOpen(true)}>
+                    <Pencil />
+                  </Button>
                   <span>1,000,000</span>
                 </div>
               </div>
             </CardContent>
           </Card>
-
+          
         </div>
+        <BalanceBudgetEditSide
+          prevName={"예산관리"}
+          open={editOpen}
+          onOpenChange={setEditOpen}
+        />
 
 
       </div>
