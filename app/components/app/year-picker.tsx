@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button } from "../ui/button";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { cn } from "~/lib/utils";
 
 export type YearPickerProps = {
   open?: boolean
@@ -25,6 +26,7 @@ export default function YearPicker({
 
   const [innerOpen, setInnerOpen] = useState(open)
   const [selectedYear, setSelectedYear] = useState(year)
+  const wrapper = useRef<HTMLDivElement>(null);
 
   const minYear = min ?? 1900
   const maxYear = useMemo(() => max ?? new Date().getFullYear() + 100, [max])
@@ -43,10 +45,19 @@ export default function YearPicker({
   useEffect(() => {
     if (innerOpen) {
       setTimeout(() => {
-        window.document.body.querySelector('[data-active="true"]');
+        if (wrapper.current) {
+          const activeElement = wrapper.current.querySelector<HTMLElement>('[data-active="true"]');
+          if (activeElement && wrapper.current) {
+            const wrapperRect = wrapper.current.getBoundingClientRect();
+            const activeRect = activeElement.getBoundingClientRect();
+            // wrapper 스크롤 영역 기준(콘텐츠 좌표)의 top 위치
+            const top = activeRect.top - (wrapperRect.top/2);
+            wrapper.current.scrollTo({ top, behavior: 'instant' });
+          }
+        }
       }, 0)
     }
-  }, [innerOpen])
+  }, [innerOpen, wrapper])
 
 
   function changeValue(year: number) {
@@ -74,9 +85,9 @@ export default function YearPicker({
           </div>
 
           <div>
-            <div data-picker className="flex flex-col max-h-40 overflow-auto">
+            <div ref={wrapper} className="flex flex-col max-h-40 overflow-auto">
               {yearRange.map((y) => (
-                <Button key={y} variant={"ghost"} className="w-full data-active:bg-secondary h-10" data-active={selectedYear === y}
+                <Button key={y} variant={"ghost"} className={cn("w-full data-active:bg-secondary h-10")} data-active={selectedYear === y}
                   onClick={() => { changeValue(y); }}
                 >
                   {y}년
@@ -89,5 +100,54 @@ export default function YearPicker({
         </div>
       </PopoverContent>
     </Popover>
+  )
+}
+
+
+export function YearPickerGroup({
+  open,
+  onOpenChange,
+  trigger,
+  year = new Date().getFullYear(),
+  onChange,
+  min,
+  max,
+}: YearPickerProps) {
+
+  const [selectedYear, setSelectedYear] = useState<number>(year);
+
+  useEffect(() => {
+    if (selectedYear != year) {
+      onChange?.(selectedYear);
+    }
+  }, [selectedYear, onChange, year])
+
+  return (
+    <div className="flex gap-3 justify-center">
+      <Button variant={"ghost"} size={"icon"} onClick={() => {
+        setSelectedYear(selectedYear - 1);
+      }}>
+        <ChevronLeft className="size-5" />
+      </Button>
+      <YearPicker
+        open={open}
+        onOpenChange={onOpenChange}
+        trigger={
+        <Button variant={"ghost"}
+        >
+            {selectedYear}년
+        </Button>}
+        year={selectedYear}
+        min={min}
+        max={max}
+        onChange={(y) => { setSelectedYear(y)}}
+      />
+
+      <Button variant={"ghost"} size={"icon"} onClick={() => {
+        setSelectedYear(selectedYear + 1);
+      }}>
+        <ChevronRight className="size-5"/>
+      </Button>
+    </div>
   )
 }

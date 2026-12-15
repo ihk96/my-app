@@ -8,7 +8,7 @@ import { Button } from "~/components/ui/button";
 import { ChevronLeft, ChevronRight, Pencil, Plus } from "lucide-react";
 import MonthPicker from "~/components/app/month-picker";
 import { Badge } from "~/components/ui/badge";
-import YearPicker from "~/components/app/year-picker";
+import YearPicker, { YearPickerGroup } from "~/components/app/year-picker";
 
 export default function BalanceBudgetEditSide({
   open,
@@ -24,7 +24,6 @@ export default function BalanceBudgetEditSide({
   const [editOpen, setEditOpen] = useState(false);
 
   const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear());
-  const [selectedMonth, setSelectedMonth] = useState<number>(new Date().getMonth() + 1);
 
   function handleSave() {
     onOpenChange(false);
@@ -55,28 +54,7 @@ export default function BalanceBudgetEditSide({
           <Panel>
             <CardHeader className="border-b">
 
-              <div className="flex gap-3 justify-center">
-                <Button variant={"ghost"} size={"icon"} onClick={() => {
-                  setSelectedYear(selectedYear - 1);
-                }}>
-                  <ChevronLeft className="size-5" />
-                </Button>
-                <YearPicker
-                  trigger={
-                  <Button variant={"ghost"}
-                  >
-                      {selectedYear}년
-                  </Button>}
-                  year= {selectedYear}
-                  onChange={(y) => { setSelectedYear(y)}}
-                />
-
-                <Button variant={"ghost"} size={"icon"} onClick={() => {
-                  setSelectedYear(selectedYear + 1);
-                }}>
-                  <ChevronRight className="size-5"/>
-                </Button>
-              </div>
+              <YearPickerGroup />
 
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
